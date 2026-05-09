@@ -216,22 +216,128 @@
                 </a>
             </div>
 
-            <div class="also-available" style="margin-top: 2.5rem; padding: 1.75rem 2rem; background: var(--color-bg-alt); border-radius: var(--radius-lg); border: 1px solid var(--color-border);">
-                <p style="font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; color: var(--color-primary); text-transform: uppercase; margin-bottom: 1rem;">Also Available</p>
-                <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
-                    <a href="service-waterproofing.html" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;background:white;border:1px solid var(--color-border);border-radius:2rem;font-size:0.88rem;font-weight:600;color:var(--color-secondary);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--color-primary)';this.style.color='var(--color-primary)'" onmouseout="this.style.borderColor='var(--color-border)';this.style.color='var(--color-secondary)'">&#x1F6E1;&#xFE0F; Waterproofing</a>
-                    <a href="service-screed.html" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;background:white;border:1px solid var(--color-border);border-radius:2rem;font-size:0.88rem;font-weight:600;color:var(--color-secondary);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--color-primary)';this.style.color='var(--color-primary)'" onmouseout="this.style.borderColor='var(--color-border)';this.style.color='var(--color-secondary)'">&#x1F9F1; Floor Screeding</a>
-                    <a href="service-painting.html" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;background:white;border:1px solid var(--color-border);border-radius:2rem;font-size:0.88rem;font-weight:600;color:var(--color-secondary);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--color-primary)';this.style.color='var(--color-primary)'" onmouseout="this.style.borderColor='var(--color-border)';this.style.color='var(--color-secondary)'">&#x1F3A8; Painting</a>
-                    <a href="service-bathroom.html" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;background:white;border:1px solid var(--color-border);border-radius:2rem;font-size:0.88rem;font-weight:600;color:var(--color-secondary);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--color-primary)';this.style.color='var(--color-primary)'" onmouseout="this.style.borderColor='var(--color-border)';this.style.color='var(--color-secondary)'">&#x1F6BF; Bathroom Installation</a>
-                    <a href="service-pool.html" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;background:white;border:1px solid var(--color-border);border-radius:2rem;font-size:0.88rem;font-weight:600;color:var(--color-secondary);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--color-primary)';this.style.color='var(--color-primary)'" onmouseout="this.style.borderColor='var(--color-border)';this.style.color='var(--color-secondary)'">&#x1F3CA; Pool Tiling</a>
-                    <a href="service-stretched-ceiling.html" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;background:white;border:1px solid var(--color-border);border-radius:2rem;font-size:0.88rem;font-weight:600;color:var(--color-secondary);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--color-primary)';this.style.color='var(--color-primary)'" onmouseout="this.style.borderColor='var(--color-border)';this.style.color='var(--color-secondary)'">&#x2728; Stretched Ceilings</a>
-                    <a href="service-maintenance.html" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.45rem 1rem;background:white;border:1px solid var(--color-border);border-radius:2rem;font-size:0.88rem;font-weight:600;color:var(--color-secondary);text-decoration:none;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--color-primary)';this.style.color='var(--color-primary)'" onmouseout="this.style.borderColor='var(--color-border)';this.style.color='var(--color-secondary)'">&#x1F527; Property Maintenance</a>
+            <!-- Toggle Button -->
+            <div class="text-center" style="margin-top: 2.5rem;">
+                <button id="toggleMoreServices" onclick="toggleServices()" style="gap:0.5rem;display:inline-flex;align-items:center;cursor:pointer;border:2px solid var(--color-primary);background:transparent;color:var(--color-primary);font-family:inherit;font-weight:700;padding:0.75rem 2rem;border-radius:2rem;font-size:0.95rem;transition:all 0.3s ease;">
+                    <span id="toggleText">Show More Services</span>
+                    <i id="toggleIcon" class="fas fa-chevron-down" style="transition:transform 0.3s ease;"></i>
+                </button>
+            </div>
+
+            <!-- Collapsible Extra Services -->
+            <div id="moreServices" style="max-height:0;overflow:hidden;transition:max-height 0.6s ease;">
+                <div class="services-grid" style="margin-top:2rem;">
+                    <!-- Waterproofing -->
+                    <a href="service-waterproofing.html" class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="Waterproofing.jpg" alt="Waterproofing Services Malta" class="service-img">
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Waterproofing</h3>
+                            <p class="service-text">Reliable waterproofing membranes and coatings for roofs, basements and wet areas.</p>
+                        </div>
+                    </a>
+
+                    <!-- Floor Screeding -->
+                    <a href="service-screed.html" class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="Screed.jpg" alt="Floor Screeding Malta" class="service-img">
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Floor Screeding</h3>
+                            <p class="service-text">Level, smooth screeds for a perfect base before tiling or flooring installation.</p>
+                        </div>
+                    </a>
+
+                    <!-- Painting -->
+                    <a href="service-painting.html" class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="Painting.png" alt="Painting Services Malta" class="service-img">
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Painting</h3>
+                            <p class="service-text">Interior and exterior painting with premium paints for a flawless finish.</p>
+                        </div>
+                    </a>
+
+                    <!-- Bathroom Installation -->
+                    <a href="service-bathroom.html" class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="bathroom.jpg" alt="Bathroom Installation Malta" class="service-img">
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Bathroom Installation</h3>
+                            <p class="service-text">Complete bathroom fit-outs — plumbing, tiling, fixtures and waterproofing.</p>
+                        </div>
+                    </a>
+
+                    <!-- Pool Tiling -->
+                    <a href="service-pool.html" class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="Pool.jpg" alt="Pool Tiling Malta" class="service-img">
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Pool Tiling</h3>
+                            <p class="service-text">Precision pool tiling and finishing for residential and commercial pools.</p>
+                        </div>
+                    </a>
+
+                    <!-- Stretched Ceilings -->
+                    <a href="service-stretched-ceiling.html" class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="Strechedceiling.jpg" alt="Stretched Ceilings Malta" class="service-img">
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Stretched Ceilings</h3>
+                            <p class="service-text">Sleek, modern stretched ceiling systems with integrated lighting options.</p>
+                        </div>
+                    </a>
+
+                    <!-- Property Maintenance -->
+                    <a href="service-maintenance.html" class="service-card">
+                        <div class="service-img-wrapper">
+                            <img src="turnkey.jpg" alt="Property Maintenance Malta" class="service-img">
+                            <div class="service-overlay"></div>
+                        </div>
+                        <div class="service-content">
+                            <h3 class="service-title">Property Maintenance</h3>
+                            <p class="service-text">Ongoing maintenance services to keep your property in top condition.</p>
+                        </div>
+                    </a>
                 </div>
             </div>
 
             <div class="text-center" style="margin-top: var(--spacing-lg);">
                 <a href="services.html" class="btn btn-primary">View All Services</a>
             </div>
+
+            <script>
+            function toggleServices() {
+                var el = document.getElementById('moreServices');
+                var text = document.getElementById('toggleText');
+                var icon = document.getElementById('toggleIcon');
+                var btn = document.getElementById('toggleMoreServices');
+                if (el.style.maxHeight === '0px' || el.style.maxHeight === '0') {
+                    el.style.maxHeight = el.scrollHeight + 'px';
+                    text.textContent = 'Show Less';
+                    icon.style.transform = 'rotate(180deg)';
+                    btn.style.background = 'var(--color-primary)';
+                    btn.style.color = 'white';
+                } else {
+                    el.style.maxHeight = '0';
+                    text.textContent = 'Show More Services';
+                    icon.style.transform = 'rotate(0deg)';
+                    btn.style.background = 'transparent';
+                    btn.style.color = 'var(--color-primary)';
+                }
+            }
+            </script>
         </div>
     </section>
 
