@@ -322,4 +322,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 12. Phone Link Conversion Tracking
+    const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+    phoneLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                gtag('event', 'conversion', {
+                    'send_to': 'AW-18018065080/wlwXCIyd1f8cELi1149D',
+                    'value': 1.0,
+                    'currency': 'EUR'
+                });
+            }
+        });
+    });
+
 });
