@@ -88,6 +88,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     formStatus.textContent = 'Thank you for your message. We will get back to you shortly!';
                     formStatus.className = 'form-status success';
                     contactForm.reset();
+
+                    // Google Ads conversion tracking snippet
+                    if (typeof gtag === 'function') {
+                        gtag('event', 'conversion', {'send_to': 'AW-18018065080/ZMV1CO-b0P8cELi1149D'});
+                    }
                 } else {
                     const errorData = await response.json();
                     if (Object.hasOwn(errorData, 'errors')) {
