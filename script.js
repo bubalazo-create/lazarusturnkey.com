@@ -336,4 +336,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // 13. Email Link Conversion Tracking
+    const emailLinks = document.querySelectorAll('a[href^="mailto:"]');
+    emailLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (typeof gtag === 'function') {
+                gtag('event', 'conversion', {
+                    'send_to': 'AW-18018065080/Vj6DCO3w3f8cELi1149D',
+                    'value': 1.0,
+                    'currency': 'EUR'
+                });
+            }
+        });
+    });
+
 });
