@@ -19,10 +19,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="icon" type="image/png" href="web-images/favicon-site.png">
     <style>
-        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), url('Screed.jpg') center/cover no-repeat; }
+        :root { --hero-photo: url('web-images/screed-lg.webp'); }
+        @media (max-width: 768px) { :root { --hero-photo: url('web-images/screed-md.webp'); } }
+        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), var(--hero-photo) center/cover no-repeat; }
         .subpage-content { padding: 5rem 0; }
         .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
         .content-block h2 { font-size: 2rem; color: var(--color-secondary); margin-bottom: 1rem; }
@@ -59,7 +61,7 @@
 
     <nav class="navbar scrolled">
         <div class="container nav-container">
-            <a href="index.html" class="logo-link"><img src="Logo Main.png" alt="Lazarus Turnkey Contractor Logo" class="nav-logo"></a>
+            <a href="index.html" class="logo-link"><img src="web-images/logo-main-site.webp" alt="Lazarus Turnkey Contractor Logo" class="nav-logo" width="360" height="243"></a>
             <ul class="nav-menu">
                 <li><a href="index.html#home" class="nav-link">Home</a></li>
                 <li><a href="services.html" class="nav-link">Services</a></li>
@@ -91,14 +93,14 @@
                     <p>We apply both traditional sand-cement screed and self-levelling compound depending on the project requirements and time constraints.</p>
 
                     <div class="service-gallery">
-                        <img src="Screeding/Birzebbuga%20terrace.jpg" alt="Birzebbuga terrace screed" loading="lazy">
-                        <img src="Screeding/Mellieha%20house.jpg" alt="Mellieha house screed" loading="lazy">
-                        <img src="Screeding/Ta-xbiex%20screed.jpg" alt="Ta-xbiex screed" loading="lazy">
-                        <img src="Screeding/Ta-xbiex%20screed1.png" alt="Ta-xbiex screed 1" loading="lazy">
-                        <img src="Screeding/Ta-xbiex%20screed%203.jpg" alt="Ta-xbiex screed 3" loading="lazy">
-                        <img src="Screeding/Valletta%20clinic.jpg" alt="Valletta clinic screed" loading="lazy">
-                        <img src="Screeding/Vapor-barrier-rabat.jpg" alt="Vapor barrier in Rabat" loading="lazy">
-                        <img src="Screeding/plastic-sheet-under%20screed-Zurrieq.jpg" alt="Plastic sheet under screed in Zurrieq" loading="lazy">
+                        <img src="web-images/screeding-birzebbuga-terrace-sm.webp" alt="Birzebbuga terrace screed" width="416" height="555" srcset="web-images/screeding-birzebbuga-terrace-sm.webp 416w, web-images/screeding-birzebbuga-terrace-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/screeding-birzebbuga-terrace-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/screeding-mellieha-house-sm.webp" alt="Mellieha house screed" width="416" height="739" srcset="web-images/screeding-mellieha-house-sm.webp 416w, web-images/screeding-mellieha-house-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/screeding-mellieha-house-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/screeding-ta-xbiex-screed-sm.webp" alt="Ta-xbiex screed" width="416" height="234" srcset="web-images/screeding-ta-xbiex-screed-sm.webp 416w, web-images/screeding-ta-xbiex-screed-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/screeding-ta-xbiex-screed-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/screeding-ta-xbiex-screed1-sm.webp" alt="Ta-xbiex screed 1" width="416" height="739" srcset="web-images/screeding-ta-xbiex-screed1-sm.webp 416w, web-images/screeding-ta-xbiex-screed1-md.webp 673w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/screeding-ta-xbiex-screed1-md.webp" loading="lazy" decoding="async">
+                        <img src="web-images/screeding-ta-xbiex-screed-3-sm.webp" alt="Ta-xbiex screed 3" width="416" height="234" srcset="web-images/screeding-ta-xbiex-screed-3-sm.webp 416w, web-images/screeding-ta-xbiex-screed-3-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/screeding-ta-xbiex-screed-3-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/screeding-valletta-clinic-sm.webp" alt="Valletta clinic screed" width="416" height="312" srcset="web-images/screeding-valletta-clinic-sm.webp 416w, web-images/screeding-valletta-clinic-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/screeding-valletta-clinic-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/screeding-vapor-barrier-rabat-sm.webp" alt="Vapor barrier in Rabat" width="416" height="312" srcset="web-images/screeding-vapor-barrier-rabat-sm.webp 416w, web-images/screeding-vapor-barrier-rabat-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/screeding-vapor-barrier-rabat-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/screeding-plastic-sheet-under-screed-zurrieq-sm.webp" alt="Plastic sheet under screed in Zurrieq" width="416" height="312" srcset="web-images/screeding-plastic-sheet-under-screed-zurrieq-sm.webp 416w, web-images/screeding-plastic-sheet-under-screed-zurrieq-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/screeding-plastic-sheet-under-screed-zurrieq-lg.webp" loading="lazy" decoding="async">
                     </div>
 
                     <h3>What Our Screeding Service Includes</h3>
@@ -184,7 +186,7 @@
     </script>
 
     <a href="https://wa.me/35699011090" class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
     <script>
     document.querySelectorAll('.faq-question').forEach(btn => {
         btn.addEventListener('click', () => {

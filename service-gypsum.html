@@ -19,10 +19,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="icon" type="image/png" href="web-images/favicon-site.png">
     <style>
-        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), url('Gypsum.jpg') center/cover no-repeat; }
+        :root { --hero-photo: url('web-images/gypsum-lg.webp'); }
+        @media (max-width: 768px) { :root { --hero-photo: url('web-images/gypsum-md.webp'); } }
+        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), var(--hero-photo) center/cover no-repeat; }
         .subpage-content { padding: 5rem 0; }
         .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
         .content-block h2 { font-size: 2rem; color: var(--color-secondary); margin-bottom: 1rem; }
@@ -59,7 +61,7 @@
 
     <nav class="navbar scrolled">
         <div class="container nav-container">
-            <a href="index.html" class="logo-link"><img src="Logo Main.png" alt="Lazarus Turnkey Contractor Logo" class="nav-logo"></a>
+            <a href="index.html" class="logo-link"><img src="web-images/logo-main-site.webp" alt="Lazarus Turnkey Contractor Logo" class="nav-logo" width="360" height="243"></a>
             <ul class="nav-menu">
                 <li><a href="index.html#home" class="nav-link">Home</a></li>
                 <li><a href="services.html" class="nav-link">Services</a></li>
@@ -91,16 +93,16 @@
                     <p>We design and construct all types of gypsum ceilings — from simple flat ceilings to multi-level coffered designs with hidden LED lighting strips and integrated downlights. We also install suspended tile ceilings (grid systems) commonly used in offices, retail units and commercial spaces. For high-humidity environments such as basement levels, maisonettes and outdoor facades, we specialise in the installation of premium exterior aqua boards (including BoardeX) designed to effectively block moisture and ensure lasting structural integrity.</p>
 
                     <div class="service-gallery">
-                        <img src="Gypsum/Apartment-Gudja.jpg" alt="Gypsum Board Ceiling in Gudja Apartment" loading="lazy">
-                        <img src="Gypsum/Design-Attard.jpg" alt="Gypsum Bulkhead Design in Attard" loading="lazy">
-                        <img src="Gypsum/Office-Qormi.jpg" alt="Gypsum Ceiling in Qormi Office" loading="lazy">
-                        <img src="Gypsum/Shadow-gap-Qawra.jpg" alt="Gypsum Shadow Gap installation in Qawra" loading="lazy">
-                        <img src="Gypsum/Shadow-gap-Qawra1.jpg" alt="Gypsum Shadow Gap design in Qawra" loading="lazy">
-                        <img src="Gypsum/Boardex in marsa.jpg" alt="Boardex installation in Marsa" loading="lazy">
-                        <img src="Gypsum/Zebbug%20salon%20gypsum.jpg" alt="Zebbug salon gypsum" loading="lazy">
-                        <img src="Gypsum/marsa%20ceiling.jpg" alt="Marsa ceiling" loading="lazy">
-                        <img src="Gypsum/marsa%20partition.jpg" alt="Marsa partition" loading="lazy">
-                        <img src="Gypsum/zebbug%20soffit.jpg" alt="Zebbug soffit" loading="lazy">
+                        <img src="web-images/gypsum-apartment-gudja-sm.webp" alt="Gypsum Board Ceiling in Gudja Apartment" width="416" height="234" srcset="web-images/gypsum-apartment-gudja-sm.webp 416w, web-images/gypsum-apartment-gudja-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-apartment-gudja-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/gypsum-design-attard-sm.webp" alt="Gypsum Bulkhead Design in Attard" width="416" height="312" srcset="web-images/gypsum-design-attard-sm.webp 416w, web-images/gypsum-design-attard-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-design-attard-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/gypsum-office-qormi-sm.webp" alt="Gypsum Ceiling in Qormi Office" width="416" height="312" srcset="web-images/gypsum-office-qormi-sm.webp 416w, web-images/gypsum-office-qormi-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-office-qormi-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/gypsum-shadow-gap-qawra-sm.webp" alt="Gypsum Shadow Gap installation in Qawra" width="416" height="202" srcset="web-images/gypsum-shadow-gap-qawra-sm.webp 416w, web-images/gypsum-shadow-gap-qawra-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-shadow-gap-qawra-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/gypsum-shadow-gap-qawra1-sm.webp" alt="Gypsum Shadow Gap design in Qawra" width="416" height="555" srcset="web-images/gypsum-shadow-gap-qawra1-sm.webp 416w, web-images/gypsum-shadow-gap-qawra1-md.webp 629w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-shadow-gap-qawra1-md.webp" loading="lazy" decoding="async">
+                        <img src="web-images/gypsum-boardex-in-marsa-sm.webp" alt="Boardex installation in Marsa" width="416" height="234" srcset="web-images/gypsum-boardex-in-marsa-sm.webp 416w, web-images/gypsum-boardex-in-marsa-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-boardex-in-marsa-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/gypsum-zebbug-salon-gypsum-sm.webp" alt="Zebbug salon gypsum" width="416" height="234" srcset="web-images/gypsum-zebbug-salon-gypsum-sm.webp 416w, web-images/gypsum-zebbug-salon-gypsum-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-zebbug-salon-gypsum-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/gypsum-marsa-ceiling-sm.webp" alt="Marsa ceiling" width="416" height="234" srcset="web-images/gypsum-marsa-ceiling-sm.webp 416w, web-images/gypsum-marsa-ceiling-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-marsa-ceiling-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/gypsum-marsa-partition-sm.webp" alt="Marsa partition" width="416" height="738" srcset="web-images/gypsum-marsa-partition-sm.webp 416w, web-images/gypsum-marsa-partition-md.webp 473w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-marsa-partition-md.webp" loading="lazy" decoding="async">
+                        <img src="web-images/gypsum-zebbug-soffit-sm.webp" alt="Zebbug soffit" width="416" height="738" srcset="web-images/gypsum-zebbug-soffit-sm.webp 416w, web-images/gypsum-zebbug-soffit-md.webp 473w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/gypsum-zebbug-soffit-md.webp" loading="lazy" decoding="async">
                     </div>
 
                     <h3>What Our Gypsum Service Includes</h3>
@@ -189,7 +191,7 @@
     </script>
 
     <a href="https://wa.me/35699011090" class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
     <script>
     document.querySelectorAll('.faq-question').forEach(btn => {
         btn.addEventListener('click', () => {

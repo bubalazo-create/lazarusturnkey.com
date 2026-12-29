@@ -51,9 +51,10 @@
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="preload" as="image" href="web-images/hero-bg-site.webp" fetchpriority="high">
+    <link rel="stylesheet" href="styles.css?v=3">
 
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" href="web-images/favicon-site.png">
 </head>
 
 <body>
@@ -69,7 +70,7 @@
         <div class="container nav-container">
             <a href="#" class="logo-link">
                 <!-- Fallback text if logo fails, otherwise replacing with the actual image -->
-                <img src="Logo Main.png" alt="Lazarus Turnkey Contractor Logo" class="nav-logo">
+                <img src="web-images/logo-main-site.webp" alt="Lazarus Turnkey Contractor Logo" class="nav-logo" width="360" height="243">
             </a>
 
             <ul class="nav-menu">
@@ -120,7 +121,7 @@
                 <!-- Full Turnkey Finishing -->
                 <a href="service-turnkey.html" class="service-card">
                     <div class="service-img-wrapper">
-                        <img src="turnkey.jpg" alt="Full Turnkey Finishing" class="service-img">
+                        <img src="web-images/turnkey-sm.webp" alt="Full Turnkey Finishing" class="service-img" width="416" height="416" srcset="web-images/turnkey-sm.webp 416w, web-images/turnkey-md.webp 640w" sizes="(max-width: 768px) 95vw, (max-width: 1087px) 46vw, 360px" loading="lazy" decoding="async">
                         <div class="service-overlay"></div>
                     </div>
                     <div class="service-content">
@@ -132,7 +133,7 @@
                 <!-- Electrical Installations -->
                 <a href="service-electrical.html" class="service-card">
                     <div class="service-img-wrapper">
-                        <img src="Electrical1.jpg" alt="Electrical Installations" class="service-img">
+                        <img src="web-images/electrical1-sm.webp" alt="Electrical Installations" class="service-img" width="416" height="555" srcset="web-images/electrical1-sm.webp 416w, web-images/electrical1-md.webp 832w" sizes="(max-width: 768px) 95vw, (max-width: 1087px) 46vw, 360px" loading="lazy" decoding="async">
                         <div class="service-overlay"></div>
                     </div>
                     <div class="service-content">
@@ -144,7 +145,7 @@
                 <!-- Plumbing Systems -->
                 <a href="service-plumbing.html" class="service-card">
                     <div class="service-img-wrapper">
-                        <img src="Plumbing1.png" alt="Plumbing Systems" class="service-img">
+                        <img src="web-images/plumbing1-sm.webp" alt="Plumbing Systems" class="service-img" width="416" height="256" srcset="web-images/plumbing1-sm.webp 416w, web-images/plumbing1-md.webp 832w" sizes="(max-width: 768px) 95vw, (max-width: 1087px) 46vw, 360px" loading="lazy" decoding="async">
                         <div class="service-overlay"></div>
                     </div>
                     <div class="service-content">
@@ -156,7 +157,7 @@
                 <!-- Plastering & Gypsum Works -->
                 <a href="service-gypsum.html" class="service-card">
                     <div class="service-img-wrapper">
-                        <img src="Gypsum.jpg" alt="Plastering & Gypsum Works" class="service-img">
+                        <img src="web-images/gypsum-sm.webp" alt="Plastering & Gypsum Works" class="service-img" width="416" height="234" srcset="web-images/gypsum-sm.webp 416w, web-images/gypsum-md.webp 832w" sizes="(max-width: 768px) 95vw, (max-width: 1087px) 46vw, 360px" loading="lazy" decoding="async">
                         <div class="service-overlay"></div>
                     </div>
                     <div class="service-content">
@@ -168,7 +169,7 @@
                 <!-- Tiling & Flooring -->
                 <a href="service-tiling.html" class="service-card">
                     <div class="service-img-wrapper">
-                        <img src="tile-laying.png" alt="Tiling &amp; Flooring" class="service-img">
+                        <img src="web-images/tile-laying-sm.webp" alt="Tiling &amp; Flooring" class="service-img" width="416" height="300" srcset="web-images/tile-laying-sm.webp 416w, web-images/tile-laying-md.webp 832w" sizes="(max-width: 768px) 95vw, (max-width: 1087px) 46vw, 360px" loading="lazy" decoding="async">
                         <div class="service-overlay"></div>
                     </div>
                     <div class="service-content">
@@ -180,7 +181,7 @@
                 <!-- Facade & Exterior Finishing -->
                 <a href="service-facade.html" class="service-card">
                     <div class="service-img-wrapper">
-                        <img src="facade.jpg" alt="Facade &amp; Exterior Finishing" class="service-img">
+                        <img src="web-images/facade-sm.webp" alt="Facade &amp; Exterior Finishing" class="service-img" width="416" height="312" srcset="web-images/facade-sm.webp 416w, web-images/facade-md.webp 832w" sizes="(max-width: 768px) 95vw, (max-width: 1087px) 46vw, 360px" loading="lazy" decoding="async">
                         <div class="service-overlay"></div>
                     </div>
                     <div class="service-content">
@@ -257,7 +258,7 @@
                 </ul>
             </div>
             <div class="about-image-wrapper">
-                <img src="Logo Side.png" alt="Lazarus Turnkey Contractor Logo Variant" class="about-logo">
+                <img src="web-images/logo-side-site.webp" alt="Lazarus Turnkey Contractor Logo Variant" class="about-logo" width="960" height="251" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
@@ -389,11 +390,11 @@
                 <p>Our trusted partners for premium construction finishings in Malta.</p>
                 <div class="partners-logos" style="margin-top: 1.5rem;">
                     <a href="#" target="_blank" rel="noopener noreferrer" class="partner-link" title="CIL Services - HVAC">
-                        <img src="CIL Services.jpg" alt="CIL Services" class="partner-logo">
+                        <img src="web-images/cil-services-site.webp" alt="CIL Services" class="partner-logo" width="180" height="120" loading="lazy" decoding="async">
                         <span style="display: block; font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 5px;">HVAC Services</span>
                     </a>
                     <a href="#" target="_blank" rel="noopener noreferrer" class="partner-link" title="SMA - Building Supplies">
-                        <img src="SMA.jpg" alt="SMA" class="partner-logo">
+                        <img src="web-images/sma-site.webp" alt="SMA" class="partner-logo" width="180" height="153" loading="lazy" decoding="async">
                         <span style="display: block; font-size: 0.7rem; color: rgba(255,255,255,0.6); margin-top: 5px;">Building Supplies</span>
                     </a>
                 </div>
@@ -430,7 +431,7 @@
     <!-- WhatsApp Floating Button -->
     <a href="https://wa.me/35699011090" class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 
 </html>

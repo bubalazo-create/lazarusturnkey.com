@@ -246,6 +246,7 @@ ul {
 }
 
 .nav-logo {
+    width: auto;
     height: 100px;
     transition: var(--transition-smooth);
 }
@@ -334,6 +335,7 @@ ul {
     border-radius: 2px;
 }
 
+.hamburger.active .bar,
 .navbar.scrolled .bar {
     background-color: var(--color-secondary);
 }
@@ -355,7 +357,7 @@ ul {
     height: 100vh;
     min-height: 650px;
     background: linear-gradient(160deg, rgba(26, 35, 50, 0.88) 0%, rgba(26, 35, 50, 0.5) 50%, rgba(241, 127, 32, 0.2) 100%),
-        url('hero-bg.jpg') center/cover no-repeat;
+        url('web-images/hero-bg-site.webp') center/cover no-repeat;
     display: flex;
     align-items: center;
     position: relative;
@@ -944,6 +946,7 @@ ul {
 }
 
 .partner-logo {
+    width: auto;
     height: 45px;
     border-radius: var(--radius-sm);
     transition: var(--transition-fast);
@@ -1462,7 +1465,7 @@ body { padding-top: 40px; }
     width: 50%;
     height: 50%;
     transform: translate(-50%, -50%);
-    background: url('Logo Main.png') center/contain no-repeat;
+    background: url('web-images/logo-main-site.webp') center/contain no-repeat;
     opacity: 0.15; /* Highly transparent */
     pointer-events: none; /* Allows clicking through to images */
     z-index: 5;

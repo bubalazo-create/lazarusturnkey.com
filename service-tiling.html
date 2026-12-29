@@ -19,10 +19,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="icon" type="image/png" href="web-images/favicon-site.png">
     <style>
-        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), url('tile-laying.png') center/cover no-repeat; }
+        :root { --hero-photo: url('web-images/tile-laying-lg.webp'); }
+        @media (max-width: 768px) { :root { --hero-photo: url('web-images/tile-laying-md.webp'); } }
+        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), var(--hero-photo) center/cover no-repeat; }
         .subpage-content { padding: 5rem 0; }
         .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
         .content-block h2 { font-size: 2rem; color: var(--color-secondary); margin-bottom: 1rem; }
@@ -59,7 +61,7 @@
 
     <nav class="navbar scrolled">
         <div class="container nav-container">
-            <a href="index.html" class="logo-link"><img src="Logo Main.png" alt="Lazarus Turnkey Contractor Logo" class="nav-logo"></a>
+            <a href="index.html" class="logo-link"><img src="web-images/logo-main-site.webp" alt="Lazarus Turnkey Contractor Logo" class="nav-logo" width="360" height="243"></a>
             <ul class="nav-menu">
                 <li><a href="index.html#home" class="nav-link">Home</a></li>
                 <li><a href="services.html" class="nav-link">Services</a></li>
@@ -91,12 +93,12 @@
                     <p>We take tiling seriously, starting with a proper substrate assessment and waterproofing where required, ensuring tiles bond correctly and stay in place for years to come.</p>
 
                     <div class="service-gallery">
-                        <img src="Tiling/20180216_111730.jpg" alt="Tiling Project 1" loading="lazy">
-                        <img src="Tiling/Birzebbuga-facade .jpg" alt="Birzebbuga Facade" loading="lazy">
-                        <img src="Tiling/Floor-tiling-Mosta.jpg" alt="Floor Tiling Mosta" loading="lazy">
-                        <img src="Tiling/Mellieha-cortyard.jpg" alt="Mellieha Courtyard" loading="lazy">
-                        <img src="Tiling/Mellieha-near-pool.jpg" alt="Mellieha Pool Area" loading="lazy">
-                        <img src="Tiling/rabat-office.jpg" alt="Rabat Office" loading="lazy">
+                        <img src="web-images/tiling-20180216-111730-sm.webp" alt="Tiling Project 1" width="416" height="312" srcset="web-images/tiling-20180216-111730-sm.webp 416w, web-images/tiling-20180216-111730-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/tiling-20180216-111730-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/tiling-birzebbuga-facade-sm.webp" alt="Birzebbuga Facade" width="416" height="234" srcset="web-images/tiling-birzebbuga-facade-sm.webp 416w, web-images/tiling-birzebbuga-facade-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/tiling-birzebbuga-facade-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/tiling-floor-tiling-mosta-sm.webp" alt="Floor Tiling Mosta" width="416" height="312" srcset="web-images/tiling-floor-tiling-mosta-sm.webp 416w, web-images/tiling-floor-tiling-mosta-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/tiling-floor-tiling-mosta-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/tiling-mellieha-cortyard-sm.webp" alt="Mellieha Courtyard" width="416" height="739" srcset="web-images/tiling-mellieha-cortyard-sm.webp 416w, web-images/tiling-mellieha-cortyard-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/tiling-mellieha-cortyard-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/tiling-mellieha-near-pool-sm.webp" alt="Mellieha Pool Area" width="416" height="555" srcset="web-images/tiling-mellieha-near-pool-sm.webp 416w, web-images/tiling-mellieha-near-pool-md.webp 629w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/tiling-mellieha-near-pool-md.webp" loading="lazy" decoding="async">
+                        <img src="web-images/tiling-rabat-office-sm.webp" alt="Rabat Office" width="416" height="555" srcset="web-images/tiling-rabat-office-sm.webp 416w, web-images/tiling-rabat-office-md.webp 629w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/tiling-rabat-office-md.webp" loading="lazy" decoding="async">
                     </div>
 
                     <h3>What Our Tiling Service Includes</h3>
@@ -183,7 +185,7 @@
     </script>
 
     <a href="https://wa.me/35699011090" class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
     <script>
     document.querySelectorAll('.faq-question').forEach(btn => {
         btn.addEventListener('click', () => {

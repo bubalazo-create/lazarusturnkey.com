@@ -19,10 +19,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="icon" type="image/png" href="web-images/favicon-site.png">
     <style>
-        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), url('Waterproofing.jpg') center/cover no-repeat; }
+        :root { --hero-photo: url('web-images/waterproofing-lg.webp'); }
+        @media (max-width: 768px) { :root { --hero-photo: url('web-images/waterproofing-md.webp'); } }
+        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), var(--hero-photo) center/cover no-repeat; }
         .subpage-content { padding: 5rem 0; }
         .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
         .content-block h2 { font-size: 2rem; color: var(--color-secondary); margin-bottom: 1rem; }
@@ -60,7 +62,7 @@
 
     <nav class="navbar scrolled">
         <div class="container nav-container">
-            <a href="index.html" class="logo-link"><img src="Logo Main.png" alt="Lazarus Turnkey Contractor Logo" class="nav-logo"></a>
+            <a href="index.html" class="logo-link"><img src="web-images/logo-main-site.webp" alt="Lazarus Turnkey Contractor Logo" class="nav-logo" width="360" height="243"></a>
             <ul class="nav-menu">
                 <li><a href="index.html#home" class="nav-link">Home</a></li>
                 <li><a href="services.html" class="nav-link">Services</a></li>
@@ -92,11 +94,11 @@
                     <p>We apply the correct system for each situation, whether that is a membrane applied cold, a torch-on bituminous system, a liquid-applied coating or a cementitious slurry for bathroom wet areas.</p>
 
                     <div class="service-gallery">
-                        <img src="Balzan/Roof-waterproofing-Balzan.jpg" alt="Roof waterproofing with gray membrane">
-                        <img src="Balzan/Liquid-membrane-Balzan.jpg" alt="Applying green liquid membrane to roof">
-                        <img src="Attard/Pool-waterproofing-attard.png" alt="Swimming pool waterproofing">
-                        <img src="Mellieha/Terrace-Waterproofing-Mellieha.jpg" alt="Waterproofing application on a large terrace">
-                        <img src="Valletta/Clinic-waterproofing-valletta.jpg" alt="Indoor floor waterproofing" class="wide">
+                        <img src="web-images/balzan-roof-waterproofing-balzan-sm.webp" alt="Roof waterproofing with gray membrane" width="416" height="312" srcset="web-images/balzan-roof-waterproofing-balzan-sm.webp 416w, web-images/balzan-roof-waterproofing-balzan-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/balzan-roof-waterproofing-balzan-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/balzan-liquid-membrane-balzan-sm.webp" alt="Applying green liquid membrane to roof" width="416" height="555" srcset="web-images/balzan-liquid-membrane-balzan-sm.webp 416w, web-images/balzan-liquid-membrane-balzan-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/balzan-liquid-membrane-balzan-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/attard-pool-waterproofing-attard-sm.webp" alt="Swimming pool waterproofing" width="416" height="308" srcset="web-images/attard-pool-waterproofing-attard-sm.webp 416w, web-images/attard-pool-waterproofing-attard-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/attard-pool-waterproofing-attard-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/mellieha-terrace-waterproofing-mellieha-sm.webp" alt="Waterproofing application on a large terrace" width="416" height="234" srcset="web-images/mellieha-terrace-waterproofing-mellieha-sm.webp 416w, web-images/mellieha-terrace-waterproofing-mellieha-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/mellieha-terrace-waterproofing-mellieha-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/valletta-clinic-waterproofing-valletta-sm.webp" alt="Indoor floor waterproofing" class="wide" width="416" height="234" srcset="web-images/valletta-clinic-waterproofing-valletta-sm.webp 416w, web-images/valletta-clinic-waterproofing-valletta-md.webp 832w" sizes="(max-width: 768px) 95vw, 720px" data-full="web-images/valletta-clinic-waterproofing-valletta-lg.webp" loading="lazy" decoding="async">
                     </div>
 
                     <h3>What Our Waterproofing Service Includes</h3>
@@ -182,7 +184,7 @@
     </script>
 
     <a href="https://wa.me/35699011090" class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
     <script>
     document.querySelectorAll('.faq-question').forEach(btn => {
         btn.addEventListener('click', () => {

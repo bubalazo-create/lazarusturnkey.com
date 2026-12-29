@@ -1,3 +1,82 @@
+// Show the cached thumbnail immediately. A late download must not replace a newer slide.
+function createPhotoViewer(canvas, heightFraction) {
+    let pending = null;
+
+    function cancel() {
+        if (pending) {
+            pending.onload = pending.onerror = null;
+            pending.removeAttribute('src');
+            pending = null;
+        }
+    }
+
+    function draw(image, boxWidth, boxHeight) {
+        const lbCanvas = canvas;
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        lbCanvas.width = Math.max(1, Math.round(boxWidth * ratio));
+        lbCanvas.height = Math.max(1, Math.round(boxHeight * ratio));
+        lbCanvas.style.width = boxWidth + 'px';
+        lbCanvas.style.height = boxHeight + 'px';
+        const ctx = lbCanvas.getContext('2d');
+        ctx.drawImage(image, 0, 0, lbCanvas.width, lbCanvas.height);
+
+        // --- Watermark ---
+        const fontSize = Math.max(16, Math.round(lbCanvas.width * 0.035));
+        ctx.save();
+        ctx.globalAlpha = 0.30;
+        ctx.fillStyle   = '#ffffff';
+        ctx.font        = `600 ${fontSize}px Montserrat, sans-serif`;
+        ctx.shadowColor = 'rgba(0,0,0,0.6)';
+        ctx.shadowBlur  = 4;
+        ctx.textAlign   = 'center';
+        ctx.textBaseline = 'middle';
+
+        // Repeat diagonally
+        ctx.translate(lbCanvas.width / 2, lbCanvas.height / 2);
+        ctx.rotate(-30 * Math.PI / 180);
+        const text   = '© lazarusturnkey.com';
+        const stepX  = lbCanvas.width  * 0.55;
+        const stepY  = lbCanvas.height * 0.28;
+        for (let y = -lbCanvas.height; y < lbCanvas.height; y += stepY) {
+            for (let x = -lbCanvas.width; x < lbCanvas.width; x += stepX) {
+                ctx.fillText(text, x, y);
+            }
+        }
+        ctx.restore();
+    }
+
+    function show(thumb) {
+        cancel();
+        const full = thumb.dataset.full || thumb.currentSrc || thumb.src;
+        const width = Number(thumb.getAttribute('width')) || thumb.naturalWidth;
+        const height = Number(thumb.getAttribute('height')) || thumb.naturalHeight;
+        const scale = Math.min(window.innerWidth * 0.9 / width, window.innerHeight * heightFraction / height);
+        const boxWidth = Math.round(width * scale);
+        const boxHeight = Math.round(height * scale);
+        canvas.setAttribute('aria-label', thumb.alt);
+        if (thumb.complete && thumb.naturalWidth) {
+            draw(thumb, boxWidth, boxHeight);
+            if (thumb.currentSrc === new URL(full, document.baseURI).href) return;
+        } else {
+            canvas.width = 1;
+            canvas.height = 1;
+        }
+        const image = new Image();
+        pending = image;
+        image.onload = () => {
+            if (image !== pending) return;
+            pending = null;
+            draw(image, boxWidth, boxHeight);
+        };
+        image.onerror = () => {
+            if (image === pending) pending = null;
+        };
+        image.src = full;
+    }
+
+    return { show, cancel };
+}
+
 // Wait for the DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -150,77 +229,41 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 7. Lightbox for Galleries — canvas watermark
-    const lightbox = document.createElement('div');
-    lightbox.id = 'lightbox';
-    lightbox.className = 'lightbox';
-    document.body.appendChild(lightbox);
+    if (!document.getElementById('lightbox')) {
+        const lightbox = document.createElement('div');
+        lightbox.id = 'lightbox';
+        lightbox.className = 'lightbox';
+        document.body.appendChild(lightbox);
 
-    // Close button
-    const lbClose = document.createElement('button');
-    lbClose.className = 'lightbox-close';
-    lbClose.innerHTML = '&times;';
-    lbClose.setAttribute('aria-label', 'Close');
-    lightbox.appendChild(lbClose);
+        // Close button
+        const lbClose = document.createElement('button');
+        lbClose.className = 'lightbox-close';
+        lbClose.innerHTML = '&times;';
+        lbClose.setAttribute('aria-label', 'Close');
+        lightbox.appendChild(lbClose);
 
-    // Use a canvas instead of <img> so we can paint the watermark
-    const lbCanvas = document.createElement('canvas');
-    lbCanvas.className = 'lightbox-canvas';
-    lightbox.appendChild(lbCanvas);
+        // Use a canvas instead of <img> so we can paint the watermark
+        const lbCanvas = document.createElement('canvas');
+        lbCanvas.className = 'lightbox-canvas';
+        lightbox.appendChild(lbCanvas);
 
-    function drawWatermarked(src) {
-        const sourceImg = new Image();
-        sourceImg.onload = () => {
-            // Fit within 90vw × 90vh
-            const maxW = window.innerWidth  * 0.90;
-            const maxH = window.innerHeight * 0.90;
-            const scale = Math.min(maxW / sourceImg.naturalWidth, maxH / sourceImg.naturalHeight, 1);
-            lbCanvas.width  = sourceImg.naturalWidth  * scale;
-            lbCanvas.height = sourceImg.naturalHeight * scale;
+        const viewer = createPhotoViewer(lbCanvas, 0.90);
 
-            const ctx = lbCanvas.getContext('2d');
-            ctx.drawImage(sourceImg, 0, 0, lbCanvas.width, lbCanvas.height);
-
-            // --- Watermark ---
-            const fontSize = Math.max(16, Math.round(lbCanvas.width * 0.035));
-            ctx.save();
-            ctx.globalAlpha = 0.30;
-            ctx.fillStyle   = '#ffffff';
-            ctx.font        = `600 ${fontSize}px Montserrat, sans-serif`;
-            ctx.shadowColor = 'rgba(0,0,0,0.6)';
-            ctx.shadowBlur  = 4;
-            ctx.textAlign   = 'center';
-            ctx.textBaseline = 'middle';
-
-            // Repeat diagonally
-            ctx.translate(lbCanvas.width / 2, lbCanvas.height / 2);
-            ctx.rotate(-30 * Math.PI / 180);
-            const text   = '© lazarusturnkey.com';
-            const stepX  = lbCanvas.width  * 0.55;
-            const stepY  = lbCanvas.height * 0.28;
-            for (let y = -lbCanvas.height; y < lbCanvas.height; y += stepY) {
-                for (let x = -lbCanvas.width; x < lbCanvas.width; x += stepX) {
-                    ctx.fillText(text, x, y);
-                }
-            }
-            ctx.restore();
-        };
-        sourceImg.src = src;
-    }
-
-    const galleryImages = document.querySelectorAll('.service-gallery img, .project-img, .photo-gallery img, .about-image-wrapper img');
-    galleryImages.forEach(img => {
-        img.style.cursor = 'pointer';
-        img.addEventListener('click', () => {
-            lightbox.classList.add('active');
-            drawWatermarked(img.src);
+        const galleryImages = document.querySelectorAll('.service-gallery img, .project-gallery img, .project-img, .photo-gallery img, .about-image-wrapper img');
+        galleryImages.forEach(img => {
+            img.style.cursor = 'pointer';
+            img.addEventListener('click', () => {
+                lightbox.classList.add('active');
+                viewer.show(img);
+            });
         });
-    });
 
-    function closeLightbox() { lightbox.classList.remove('active'); }
-    lbClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
-    lightbox.addEventListener('click', closeLightbox);
-    lbCanvas.addEventListener('click', (e) => e.stopPropagation());
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+        function closeLightbox() { viewer.cancel(); lightbox.classList.remove('active'); }
+        lbClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+        lightbox.addEventListener('click', closeLightbox);
+        lbCanvas.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    }
 
     // 8. Cookie Consent & Google Analytics
     const measurementId = 'G-10SZRQJE24';
@@ -298,7 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 10. Dynamic Watermark injection for service galleries
-    const serviceImages = document.querySelectorAll('.service-gallery img');
+    const serviceImages = document.querySelectorAll('.service-gallery img, .project-gallery img');
     serviceImages.forEach(img => {
         if (!img.parentElement.classList.contains('service-watermark-wrapper')) {
             const wrapper = document.createElement('div');

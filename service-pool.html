@@ -19,10 +19,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="icon" type="image/png" href="web-images/favicon-site.png">
     <style>
-        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), url('Pool.jpg') center/cover no-repeat; }
+        :root { --hero-photo: url('web-images/pool-lg.webp'); }
+        @media (max-width: 768px) { :root { --hero-photo: url('web-images/pool-md.webp'); } }
+        .service-hero { height: 45vh; min-height: 350px; background: linear-gradient(160deg, rgba(26,35,50,0.88) 0%, rgba(26,35,50,0.5) 50%, rgba(241,127,32,0.2) 100%), var(--hero-photo) center/cover no-repeat; }
         .subpage-content { padding: 5rem 0; }
         .content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 4rem; align-items: start; }
         .content-block h2 { font-size: 2rem; color: var(--color-secondary); margin-bottom: 1rem; }
@@ -59,7 +61,7 @@
 
     <nav class="navbar scrolled">
         <div class="container nav-container">
-            <a href="index.html" class="logo-link"><img src="Logo Main.png" alt="Lazarus Turnkey Contractor Logo" class="nav-logo"></a>
+            <a href="index.html" class="logo-link"><img src="web-images/logo-main-site.webp" alt="Lazarus Turnkey Contractor Logo" class="nav-logo" width="360" height="243"></a>
             <ul class="nav-menu">
                 <li><a href="index.html#home" class="nav-link">Home</a></li>
                 <li><a href="services.html" class="nav-link">Services</a></li>
@@ -91,12 +93,12 @@
                     <p>We handle the full pool finishing sequence: waterproofing the shell, tiling the floor and walls, laying coping stones, and finishing the pool surround area.</p>
 
                     <div class="service-gallery">
-                        <img src="Pool/Pool%20in%20Marsaxlokk.jpg" alt="Pool in Marsaxlokk" loading="lazy">
-                        <img src="Pool/Pool-in-%20Naxxar.jpg" alt="Pool in Naxxar" loading="lazy">
-                        <img src="Pool/Pool-in-Attard.jpg" alt="Pool in Attard" loading="lazy">
-                        <img src="Pool/Pool-in-Ta-xbiex.jpg" alt="Pool in Ta' Xbiex" loading="lazy">
-                        <img src="Pool/Pool-in-attard%20(2).jpg" alt="Pool in Attard 2" loading="lazy">
-                        <img src="Pool/Pool-waterproofing-attard.png" alt="Pool Waterproofing in Attard" loading="lazy">
+                        <img src="web-images/pool-pool-in-marsaxlokk-sm.webp" alt="Pool in Marsaxlokk" width="416" height="312" srcset="web-images/pool-pool-in-marsaxlokk-sm.webp 416w, web-images/pool-pool-in-marsaxlokk-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/pool-pool-in-marsaxlokk-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/pool-pool-in-naxxar-sm.webp" alt="Pool in Naxxar" width="416" height="312" srcset="web-images/pool-pool-in-naxxar-sm.webp 416w, web-images/pool-pool-in-naxxar-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/pool-pool-in-naxxar-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/pool-pool-in-attard-sm.webp" alt="Pool in Attard" width="416" height="312" srcset="web-images/pool-pool-in-attard-sm.webp 416w, web-images/pool-pool-in-attard-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/pool-pool-in-attard-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/pool-pool-in-ta-xbiex-sm.webp" alt="Pool in Ta' Xbiex" width="416" height="312" srcset="web-images/pool-pool-in-ta-xbiex-sm.webp 416w, web-images/pool-pool-in-ta-xbiex-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/pool-pool-in-ta-xbiex-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/pool-pool-in-attard-2-sm.webp" alt="Pool in Attard 2" width="416" height="312" srcset="web-images/pool-pool-in-attard-2-sm.webp 416w, web-images/pool-pool-in-attard-2-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/pool-pool-in-attard-2-lg.webp" loading="lazy" decoding="async">
+                        <img src="web-images/pool-pool-waterproofing-attard-sm.webp" alt="Pool Waterproofing in Attard" width="416" height="308" srcset="web-images/pool-pool-waterproofing-attard-sm.webp 416w, web-images/pool-pool-waterproofing-attard-md.webp 832w" sizes="(max-width: 355px) 90vw, 220px" data-full="web-images/pool-pool-waterproofing-attard-lg.webp" loading="lazy" decoding="async">
                     </div>
 
                     <h3>What Our Pool Finishing Service Includes</h3>
@@ -182,7 +184,7 @@
     </script>
 
     <a href="https://wa.me/35699011090" class="whatsapp-button" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
     <script>
     document.querySelectorAll('.faq-question').forEach(btn => {
         btn.addEventListener('click', () => {
